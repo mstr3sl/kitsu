@@ -1,8 +1,28 @@
-# Kitsu for macOS
+<div align="center">
+  <img src="resources/icon.png" width="120" alt="Kitsu fox app icon">
+  <h1>Kitsu</h1>
+  <p>A customizable macOS terminal with a Rust backend, pixel-art themes, and a fox at your prompt.</p>
+  <p><a href="https://github.com/mstr3sl/kitsu/releases/latest"><strong>Download for Apple silicon</strong></a> · <a href="#keyboard-shortcuts">Shortcuts</a> · <a href="#build-from-source">Build from source</a></p>
+  <img src="ui/art/sundown.png" width="720" alt="Kitsu’s Sundown wallpaper with a pixel-art sunset, mountain lake, and shrine gate">
+</div>
 
-Open **Kitsu.app** to start a login zsh session. The included build runs on Apple silicon. The app is locally signed for this Mac. It has not been notarized for public distribution.
+## At a glance
 
-## Make it yours
+| Make it yours | Get to work |
+| --- | --- |
+| Four illustrated themes, custom wallpaper, or a solid background | Native macOS menus and real zsh sessions |
+| Fox, folder, and Git icons with adjustable prompt colors | Tabs and split panes that open in your current directory |
+| Custom fonts, cursors, and welcome artwork | Scrollback search, clipboard support, and a running-job warning |
+
+## Quick start
+
+1. Download `Kitsu-macOS-arm64.zip` from the latest release.
+2. Unzip it and open **Kitsu.app**.
+3. Press **⌘,** for settings, **⌘T** for a new tab, or **⌘D** to split right.
+
+The release is an ad hoc signed Apple silicon build. macOS may require you to approve it in **System Settings → Privacy & Security** on first launch.
+
+## Appearance and prompt
 
 Press **⌘,** or click the sliders at the top right. Your choices save automatically.
 
@@ -13,6 +33,9 @@ Press **⌘,** or click the sliders at the top right. Your choices save automati
 The welcome screen appears in new tabs with at least 46 columns and 14 rows. New panes open directly at the prompt. A red number next to the command arrow shows the last command's nonzero exit status. Click the bottom-left path to copy it.
 
 ## Keyboard shortcuts
+
+<details>
+<summary>Show all shortcuts</summary>
 
 | Shortcut | Action |
 | --- | --- |
@@ -34,9 +57,11 @@ The welcome screen appears in new tabs with at least 46 columns and 14 rows. New
 | ⌘⇧B | Toggle wallpaper |
 | ⌘⇧S | Toggle the status bar |
 
+</details>
+
 Kitsu uses one window with multiple tabs. A tab supports up to four equal panes in one row or column, subject to window size. Switching split direction rearranges the whole tab. Closing the last session quits the app. Active foreground jobs trigger a warning when you close a session from the app. Background jobs and unsent input may not trigger a warning.
 
-## Your shell and data
+## Shell integration and storage
 
 The Rust host opens a macOS pseudoterminal for each shell, handles window and menu events, and saves settings. Kitsu uses the system WebKit view with bundled xterm.js for rendering, selection, search and keyboard input. No local web server or network connection is needed.
 
