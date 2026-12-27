@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kitsu</title>
+    <link rel="stylesheet" href="vendor/xterm.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="vendor/xterm.js"></script>
+    <script defer src="vendor/addon-fit.js"></script>
+    <script defer src="vendor/addon-search.js"></script>
+    <script defer src="vendor/addon-unicode11.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav id="tabs" aria-label="Shell tabs"></nav>
+      <button data-action="tab" data-i="plus" title="New tab   ⌘T"></button>
+      <div id="drag"></div>
+      <button
+        data-action="split"
+        data-i="split"
+        title="Split right   ⌘D · Shift-click to split below"
+      ></button>
+      <button data-action="find" data-i="find" title="Find   ⌘F"></button>
+      <button data-action="settings" data-i="tune" title="Settings   ⌘,"></button>
+    </header>
+    <main>
+      <div id="art"></div>
+      <div id="space"></div>
+      <div hidden id="find">
+        <i data-i="find"></i
+        ><input
+          type="search"
+          autocomplete="off"
+          placeholder="Find in terminal"
+          spellcheck="false"
+          aria-label="Find in terminal"
+        />
+        <small id="matches"></small>
+        <button data-action="previousResult" data-i="up" title="Previous result   ⇧↩"></button>
+        <button data-action="nextResult" data-i="down" title="Next result   ↩"></button>
+        <button data-action="hide" data-i="x" title="Close   esc"></button>
+      </div>
+      <aside hidden id="settings" aria-label="Settings">
+        <div class="heading">
+          <h2>Settings</h2>
+          <button data-action="hide" data-i="x" title="Close   esc"></button>
+        </div>
+        <div id="pages" class="segmented">
+          <button data-page="appearance">Appearance</button>
+          <button data-page="prompt">Prompt</button>
+          <button data-page="terminal">Terminal</button>
+        </div>
+        <div id="form"></div>
+        <input
+          type="file"
+          id="choose"
+          accept="image/png,image/jpeg,image/webp,image/heic,image/gif"
+          hidden
+        />
+      </aside>
+      <div hidden id="message" role="status"></div>
+    </main>
+    <footer>
+      <button id="path" title="Copy working directory" data-action="path">
+        <i data-i="folder"></i><span></span>
+      </button>
+      <div class="spring"></div>
+      <span id="grid"><i data-i="grid"></i><span></span></span>
+      <b></b
+      ><button id="theme" data-action="appearance" title="Change theme">
+        <i data-i="palette"></i><span></span>
+      </button>
+    </footer>
+    <dialog id="confirm">
+      <h2 id="question"></h2>
+      <p id="reason"></p>
+      <pre id="sample" hidden></pre>
+      <div><button id="cancel" autofocus>Cancel</button><button id="proceed"></button></div>
+    </dialog>
+  </body>
+</html>
